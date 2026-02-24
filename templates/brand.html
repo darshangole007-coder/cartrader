@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Step 3: Choose Brand{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center">
+        <span class="text-indigo-600">Step 3:</span> Which Brand Do You Prefer?
+    </h1>
+    <form action="/cars" method="POST" class="space-y-6">
+        <div class="grid grid-cols-3 gap-4">
+            {% for brand_name in brands %}
+                <label class="block">
+                    <input type="radio" name="brand" value="{{ brand_name }}" class="hidden peer" required>
+                    <div class="p-3 border-2 border-gray-200 rounded-lg text-center cursor-pointer peer-checked:bg-indigo-50 peer-checked:border-indigo-600 peer-checked:ring-2 peer-checked:ring-indigo-600 transition duration-150">
+                        <span class="text-lg font-semibold text-gray-800">{{ brand_name }}</span>
+                    </div>
+                </label>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn-primary w-full">
+            View Available Cars
+        </button>
+    </form>
+{% endblock %}

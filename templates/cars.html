@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Step 4: Available Cars{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-8 text-center">
+        <span class="text-indigo-600">Step 4:</span> {{ session.get('brand') }} Models
+    </h1>
+    <div class="space-y-4">
+        {% for car in cars %}
+            <div class="flex flex-col md:flex-row bg-gray-50 p-4 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition duration-150">
+                <div class="flex-grow">
+                    <h2 class="text-xl font-bold text-gray-800">{{ car.name }}</h2>
+                    <p class="text-sm text-gray-500">Price: <span class="font-semibold text-indigo-600">{{ car.price_range }}</span> | Type: {{ car.type }}</p>
+                </div>
+                <div class="mt-3 md:mt-0 md:ml-4 flex-shrink-0 flex items-center">
+                    <a href="/decision/{{ car.id }}" class="btn-primary py-2 px-4 text-sm">
+                       <button> Select Car </button>
+                    </a>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center text-gray-500">No cars found matching your criteria. Try going back to the <a href="/" class="text-indigo-600 hover:underline">start</a>.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

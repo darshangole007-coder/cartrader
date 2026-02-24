@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Step 6: Feedback{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-red-600 mb-4 text-center">
+         Not a Fit? Help Us Understand.
+    </h1>
+    <p class="text-xl text-gray-700 mb-8 text-center">
+        We're sorry the **{{ car.name }}** didn't meet your needs.
+    </p>
+
+    <div class="p-5 bg-gray-100 rounded-lg border border-gray-200">
+        <h2 class="text-xl font-semibold text-gray-800 mb-3">Please select the main reason:</h2>
+        <form method="POST" class="space-y-4">
+            <select name="feedback_reason" required class="block w-full py-2 px-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-red-500">
+                <option value="" disabled selected>-- Select a Reason --</option>
+                <option value="Price">Price is too high</option>
+                <option value="Features">Missing desired features</option>
+                <option value="Aesthetics">Design/Looks not appealing</option>
+                <option value="Delivery">Waiting period too long</option>
+                <option value="Other">Other reason</option>
+            </select>
+            <button type="submit" class="w-full py-3 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition duration-150">
+                Submit & See Showroom Offers
+            </button>
+        </form>
+    </div>
+{% endblock %}

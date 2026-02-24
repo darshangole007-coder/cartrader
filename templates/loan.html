@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Step 6: Loan & Documents{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-green-600 mb-4 text-center">
+         Final Steps for Your {{ car.name }}!
+    </h1>
+    <p class="text-xl text-gray-700 mb-8 text-center">
+        Here's what you need to know about financing and documentation.
+    </p>
+    
+    <div class="space-y-6">
+        <div class="p-5 bg-blue-50 rounded-lg border border-blue-200">
+            <h2 class="text-xl font-semibold text-blue-700 mb-3">1. Loan Facilities Options</h2>
+            <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4 text-sm">
+                <li>Standard: Up to 80% financing, competitive rates.</li>
+                <li>Prime: Up to 90% financing available for high credit scores.</li>
+                <li>Special Offers: Low Interest Rate Lock-in on Showroom Visit!</li>
+            </ul>
+        </div>
+        
+        <div class="p-5 bg-blue-50 rounded-lg border border-blue-200">
+            <h2 class="text-xl font-semibold text-blue-700 mb-3">2. Required Documents Checklist</h2>
+            <div class="grid grid-cols-2 gap-2 text-gray-700 font-medium text-sm">
+                <p>PAN Card</p>
+                <p>Aadhar Card / Address Proof</p>
+                <p>Latest 6 Months Bank Statement</p>
+                <p>ITR / Salary Slips (Last 3 months)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <p class="text-lg font-bold text-gray-900 mb-4">
+            Ready to secure your car? Proceed to the final visit page.
+        </p>
+        <a href="/dealership" class="btn-primary py-3 px-8 bg-green-600 hover:bg-green-700">
+            Visit Nearest Dealership
+        </a>
+    </div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Offer {{ offer_number }} of {{ total_offers }}{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-4 text-center">
+        <span class="text-yellow-600">Special Offer {{ offer_number }} of {{ total_offers }}</span>
+    </h1>
+    <p class="text-xl text-gray-700 mb-8 text-center">
+        You don't Like Offer???, To tempt you back, check out this exclusive deal!
+    </p>
+
+    <div class="p-8 bg-yellow-50 rounded-lg border-4 border-dashed border-yellow-300 text-center shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-800">{{ current_offer }}</h2>
+        <p class="text-sm text-yellow-700 mt-2">
+           Aha you are though negotiator but, This offer is valid only when you visit the showroom.
+        </p>
+    </div>
+    
+    <div class="mt-8 text-center">
+        {% if offer_number < total_offers %}
+            <a href="/offers/{{ next_offer_index }}" class="btn-primary py-3 px-8 bg-indigo-600 hover:bg-indigo-700">
+                View Next Special Offer ({{ offer_number + 1 }}/{{ total_offers }})
+            </a>
+        {% else %}
+            <p class="text-lg font-bold text-gray-900 mb-4">
+                You have reviewed all {{ total_offers }} Special offers!
+            </p>
+            <a href="/summary" class="btn-primary py-3 px-8 bg-green-600 hover:bg-green-700">
+                Proceed to Final Summary
+            </a>
+        {% endif %}
+    </div>
+{% endblock %}

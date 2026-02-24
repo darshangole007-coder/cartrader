@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Summary & Final Step{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-green-600 mb-4 text-center">
+         All Options Explored!
+    </h1>
+    <p class="text-xl text-gray-700 mb-8 text-center">
+        You've completed your personalized car search. You chose the {{ session.get('car_name', 'selected car') }} immediately or reviewed our special offers
+    </p>
+
+    <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
+        <h2 class="text-2xl font-bold text-green-700 mb-3">Final Action Required:</h2>
+        <p class="text-lg text-gray-800">
+            Click below to get directions and details for visiting your nearest dealership to secure all discussed benefits and finalize your deal!
+        </p>
+    </div>
+
+    <div class="mt-8 text-center">
+        <a href="/dealership" class="btn-primary py-3 px-8 bg-green-600 hover:bg-green-700">
+            Go to Dealership Visit Page
+        </a>
+    </div>
+{% endblock %}

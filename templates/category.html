@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Step 1: Select Category{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center">
+        <span class="text-indigo-600">Step 1:</span> What Type of Car Are You Looking For?
+    </h1>
+    <form action="/budget" method="POST" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% set categories = [("SUV", "Adventure & Space", "🚗"), ("Sedan", "Luxury & Comfort", "🏎️"), ("Hatchback", "City Commuter", "🚙")] %}
+            {% for value, label, icon in categories %}
+                <label for="{{ value }}" class="block cursor-pointer bg-gray-100 p-5 rounded-lg border-2 border-transparent hover:border-indigo-500 transition duration-150">
+                    <input type="radio" id="{{ value }}" name="category" value="{{ value }}" class="hidden" required>
+                    <div class="text-center">
+                        <span class="text-4xl block mb-2">{{ icon }}</span>
+                        <span class="text-xl font-semibold text-gray-800">{{ value }}</span>
+                        <p class="text-sm text-gray-500 mt-1">{{ label }}</p>
+                    </div>
+                </label>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn-primary w-full">
+            Next: Define Budget
+        </button>
+    </form>
+{% endblock %}

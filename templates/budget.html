@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Step 2: Define Budget{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center">
+        <span class="text-indigo-600">Step 2:</span> What's Your Budget Range?
+    </h1>
+    <form action="/brand" method="POST" class="space-y-6">
+        <input type="hidden" name="category" value="{{ session.get('category') }}">
+        <div class="relative">
+            <select name="budget_range">
+                <option value="" disabled selected>-- Select Budget (Ex-Showroom) --</option>
+                <option value="5-15L">₹5 Lakh - ₹15 Lakh</option>
+                <option value="10-20L">₹10 Lakh - ₹20 Lakh</option>
+                <option value="15-25L">₹15 Lakh - ₹25 Lakh</option>
+                <option value="25L+">₹25 Lakh +</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-primary w-full">
+            Next: Choose Brand
+        </button>
+    </form>
+{% endblock %}
